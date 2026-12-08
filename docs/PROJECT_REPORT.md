@@ -123,7 +123,7 @@ The Apache web server is packaged into a reusable Puppet module `apache_website`
 Nagios is configured on `ansible` with dedicated object configurations:
 - **`objects/hosts.cfg`:** Declares `puppet-agent` with check command `check-host-alive` using its private VPC IP.
 - **`objects/services.cfg`:** Declares service `HTTP_Website_Uptime` invoking plugin `check_http` with flags `-u / -w 2 -c 5 -e "HTTP/1.1 200"`.
-- **Check Intervals:** Configured with `max_check_attempts 3`, `check_interval 1`, and `retry_interval 1` minute. This allows rapid transition through soft states to a hard critical state within 3 minutes of process termination.
+- **Check Intervals:** Configured with `interval_length=1` in `nagios.cfg` alongside `max_check_attempts 3`, `check_interval 5`, and `retry_interval 5` seconds. This enables rapid transition through soft states to a hard critical state within 15 seconds of process termination during live verification.
 
 ### 4.3 Ansible Controlled Recovery Automation
 The recovery playbook (`ansible/playbooks/recovery.yml`) executes against the inventory group `[puppet_agent]`:

@@ -6,10 +6,13 @@ Depending on whether Nagios Core was installed via source (`/usr/local/nagios`) 
 - **Source install path**: `/usr/local/nagios/etc/servers/`
 - **Package install path**: `/etc/nagios4/conf.d/`
 
-## 2. Incorporating Object Files into `nagios.cfg`
+## 2. Incorporating Object Files & 5-Second Interval into `nagios.cfg`
 Ensure `nagios.cfg` loads your server definitions. In `/usr/local/nagios/etc/nagios.cfg` (or `/etc/nagios4/nagios.cfg`):
 
 ```ini
+# Set interval_length to 1 second (default is 60) so check_interval 5 = 5 seconds
+interval_length=1
+
 # Add or uncomment directory recursion:
 cfg_dir=/usr/local/nagios/etc/servers
 
